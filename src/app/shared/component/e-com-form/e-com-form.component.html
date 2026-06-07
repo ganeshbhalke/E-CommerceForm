@@ -1,0 +1,174 @@
+
+
+
+<div class="container">
+  <div class="col-md-8 offset-md-2">
+    <div class="card">
+      <div class="card-body">
+
+        <form #reviewForm="ngForm" (ngSubmit)="onSubmit(reviewForm)">
+
+          <!-- Customer Name -->
+          <div class="form-group">
+            <label><b>Customer Name*</b></label>
+
+            <input
+              type="text"
+              class="form-control"
+              name="customerName"
+              ngModel
+              #customerName="ngModel"
+              required
+              minlength="8"
+              maxlength="15"
+              pattern="^[a-zA-Z ]++$">
+
+            <strong class="text-danger"
+              *ngIf="customerName.errors?.['required'] && customerName.dirty">
+              Customer Name is required
+            </strong>
+
+            <strong class="text-danger"
+              *ngIf="customerName.errors?.['minlength']">
+              Minimum 3 characters required
+            </strong>
+
+            <strong class="text-danger"
+              *ngIf="customerName.errors?.['pattern']">
+              Only alphabets allowed
+            </strong>
+          </div>
+
+          <!-- Product Name -->
+          <div class="form-group">
+            <label><b>Product Name*</b></label>
+
+            <input
+              type="text"
+              class="form-control"
+              name="productName"
+              ngModel
+              #productName="ngModel"
+              required
+              minlength="8"
+              maxlength="50"
+              pattern="^[a-zA-Z0-9 ]+$">
+
+            <strong class="text-danger"
+              *ngIf="productName.errors?.['required'] && productName.touched">
+              Product Name is required
+            </strong>
+
+            <strong class="text-danger"
+              *ngIf="productName.errors?.['minlength']">
+              Minimum 3 characters required
+            </strong>
+          </div>
+
+          <!-- Rating -->
+          <div class="form-group">
+            <label><b>Rating*</b></label><br>
+
+            <input
+              type="radio"
+              name="rating"
+              value="1"
+              ngModel
+              required> ⭐1
+
+            <input
+              type="radio"
+              name="rating"
+              value="2"
+              ngModel
+              required> ⭐2
+
+            <input
+              type="radio"
+              name="rating"
+              value="3"
+              ngModel
+              required> ⭐3
+
+            <input
+              type="radio"
+              name="rating"
+              value="4"
+              ngModel
+              required> ⭐4
+
+            <input
+              type="radio"
+              name="rating"
+              value="5"
+              ngModel
+              required> ⭐5
+          </div>
+
+          <!-- Review Title -->
+          <div class="form-group">
+            <label><b>Review Title*</b></label>
+
+            <input
+              type="text"
+              class="form-control"
+              name="reviewTitle"
+              ngModel
+              #reviewTitle="ngModel"
+              required
+              minlength="5"
+              maxlength="50"
+              pattern="^[a-zA-Z0-9 ]+$">
+
+            <strong class="text-danger"
+              *ngIf="reviewTitle.errors?.['required'] && reviewTitle.touched">
+              Review Title is required
+            </strong>
+
+            <strong class="text-danger"
+              *ngIf="reviewTitle.errors?.['minlength']">
+              Minimum 5 characters required
+            </strong>
+          </div>
+
+          <!-- Review Description -->
+          <div class="form-group">
+            <label><b>Review Description*</b></label>
+
+            <textarea
+              rows="5"
+              class="form-control"
+              name="reviewDescription"
+              ngModel
+              #reviewDescription="ngModel"
+              required
+              minlength="30"
+              maxlength="300">
+            </textarea>
+
+            <strong class="text-danger"
+              *ngIf="reviewDescription.errors?.['required'] && reviewDescription.touched">
+              Description is required
+            </strong>
+
+            <strong class="text-danger"
+              *ngIf="reviewDescription.errors?.['minlength']">
+              Minimum 30 characters required
+            </strong>
+          </div>
+
+          <button
+          type="submit"
+            class="btn btn-primary w-100"
+            [disabled]="reviewForm.invalid">
+
+            Submit Review
+
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

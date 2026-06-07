@@ -1,0 +1,100 @@
+    body{
+        background:#020617;
+        font-family:'Segoe UI',sans-serif;
+    }
+
+    .container{
+        margin-top:40px;
+        margin-bottom:40px;
+    }
+
+    .card{
+        background:#6216aa;
+        color: #fff;
+        border:none;
+        overflow:hidden;
+        box-shadow:0 0 25px rgba(56,189,248,.25);
+    }
+
+    .card::before{
+        content:'E-Commerce Product Review';
+        display:block;
+        text-align:center;
+        background:#551fc0;
+        color:white;
+        padding:18px;
+        font-size:24px;
+        font-weight:bold;
+    }
+
+    .card-body{
+        padding:30px;
+    }
+
+    .form-group{
+        margin-bottom:20px;
+    }
+
+    label{
+        color:white;
+        font-weight:600;
+        margin-bottom:8px;
+        display:block;
+    }
+
+    .form-control{
+        background:#72a0e8;
+        border:1px solid #334155;
+        color:white;
+        border-radius:10px;
+        min-height:50px;
+    }
+
+    .form-control:focus{
+        background:#1e293b;
+        color:white;
+        border-color:#38bdf8;
+        box-shadow:0 0 10px rgba(56,189,248,.5);
+    }
+
+    .form-control::placeholder{
+        color:#94a3b8;
+    }
+
+    textarea.form-control{
+        min-height:130px;
+        resize:none;
+    }
+
+    .text-danger{
+        display:block;
+        margin-top:5px;
+        font-size:13px;
+        font-weight:500;
+    }
+
+    .btn-primary{
+        width:100%;
+        height:50px;
+        border:none;
+        border-radius:10px;
+        background:#38bdf8;
+        font-size:18px;
+        font-weight:600;
+        transition:.3s;
+    }
+
+    .btn-primary:hover{
+        background:#0ea5e9;
+        transform:translateY(-2px);
+    }
+
+    .btn-primary:disabled{
+        background:#64748b;
+        cursor:not-allowed;
+    }
+
+    .card:hover{
+        transform:translateY(-5px);
+        transition:.4s;
+    }
